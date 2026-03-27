@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real Estate Auditor – Elite AI Systems</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Professional AI Document Auditor for US real estate agents. Upload PDF contracts for instant risk analysis and get an executive summary. Elite look.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --elite-dark: #123c2a;
+      --elite-green: #28714a;
+      --elite-gold: #bfa260;
+      --elite-bg: #f5faf7;
+      --elite-white: #fff;
+      --elite-high: #d72e2e;
+      --elite-med: #ff9100;
+      --elite-low: #33b25e;
+      --shadow: 0 6px 32px 0 rgba(18, 60, 42, 0.10);
+      --radius: 16px;
+      --font-accent: 'Montserrat', Arial, sans-serif;
+      --font-title: 'Playfair Display', serif;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--elite-bg);
+      color: var(--elite-dark);
+      font-family: var(--font-accent);
+    }
+    .container {
+      max-width: 628px;
+      margin: 46px auto 32px auto;
+      background: var(--elite-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px 22px 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      border: 2px solid var(--elite-green);
+    }
+    @media (max-width: 700px) {
+      .container { max-width: 98vw; padding: 18px 2vw; }
+    }
+    .title {
+      font-family: var(--font-title);
+      font-size: 2.1rem;
+      color: var(--elite-dark);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--elite-gold);
+      margin-top: 12px;
+      font-size: 1.11rem;
+      font-family: var(--font-accent);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+    .upload-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      background: var(--elite-bg);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1.5px solid var(--elite-green);
+    }
+    .upload-label {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--elite-green);
+      padding: 8px 24px;
+      border-radius: 7px;
+      background: var(--elite-white);
+      border: 1.5px solid var(--elite-gold);
+      box-shadow: 0 2px 8px 0 rgba(18, 60, 42, 0.03);
+      transition: background 0.18s;
+      font-size: 1rem;
+      outline: none;
+    }
+    .upload-label:focus, .upload-label:hover {
+      background: var(--elite-gold);
+      color: var(--elite-white);
+    }
+    input[type="file"] {
+      display: none;
+    }
+    .pricing-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--elite-gold) 75%, var(--elite-green));
+      color: var(--elite-dark);
+      font-weight: 800;
+      text-align: center;
+      border-radius: 8px;
+      padding: 7px 22px;
+      font-size: 1.08em;
+      box-shadow: 0 4px 20px 0 rgba(18,60,42,0.13);
+      letter-spacing: 0.04em;
+      margin: 0 auto 16px auto;
+    }
+    .summary-box {
+      background: var(--elite-bg);
+      border: 1.2px solid var(--elite-gold);
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 7px;
+      font-size: 1.09em;
+      color: var(--elite-dark);
+    }
+    .risk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 7px;
+      margin-bottom: 24px;
+    }
+    .risk-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 7.5px 13px;
+      border-radius: 7px;
+      background: var(--elite-white);
+      border-left: 7px solid var(--elite-low);
+      font-size: 1.01em;
+      box-shadow: 0 1px 6px 0 rgba(18,60,42,0.04);
+    }
+    .risk-HIGH { background: var(--elite-high); }
+    .risk-MEDIUM { background: var(--elite-med);}
+    .risk-LOW { background: var(--elite-low);}
+    .risk-row .color-bar {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      border-radius: 4px;
+      margin-right: 2px;
+    }
+    .risk-row .tag {
+      font-size: 0.97em;
+      font-weight: 700;
+      color: var(--elite-green);
+      background: #eaf4ed;
+      padding: 0px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+      letter-spacing: 0.03em;
+    }
+    .export-btn {
+      background: var(--elite-dark);
+      color: var(--elite-gold);
+      font-weight: 800;
+      padding: 9px 24px;
+      border-radius: 9px;
+      border: none;
+      font-size: 1.01em;
+      margin: 1px auto 0 auto;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 12px 0 rgba(18,60,42,0.10);
+      transition: background .13s, color .13s;
+      display: none;
+      outline: none;
+    }
+    .export-btn:focus, .export-btn:hover {
+      background: var(--elite-gold);
+      color: var(--elite-dark);
+    }
+    .audit-features {
+      background: linear-gradient(90deg, #0d2619 87%, #d3d5bb 113%);
+      color: var(--elite-gold);
+      border-radius: 13px;
+      font-weight: 600;
+      padding: 20px 15px;
+      margin-top: 37px;
+      box-shadow: 0 2px 18px 0 rgba(18,60,42,0.08);
+      font-size: 1.13em;
+      list-style: none;
+    }
+    .audit-features li {
+      margin-bottom: 10px;
+      padding-left: 0.5em;
+    }
+    .footer {
+      margin: 32px auto 6px auto;
+      text-align: center;
+      font-size: 1.1em;
+      color: var(--elite-green);
+      font-family: var(--font-title);
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    @media (max-width:500px) {
+      .container { max-width: 100vw; }
+      .title { font-size: 1.13rem;}
+      .subtitle { font-size: 0.97rem;}
+      .export-btn { font-size: 0.96em;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">US REAL ESTATE CONTRACT AUDITOR</div>
+    <div class="subtitle">Elite AI Risk Analysis for Top Agents</div>
+    <div class="pricing-badge">$1,000 Setup Fee – Unlimited Audits</div>
+    <form class="upload-panel" id="uploadForm">
+      <label class="upload-label" tabindex="0" for="pdfInput">
+        &#8682; Upload PDF Contract
+      </label>
+      <input type="file" id="pdfInput" accept="application/pdf" />
+      <div id="uploadStatus" style="font-size:0.98em;color:#666;"></div>
+    </form>
+    <div class="summary-box" id="summaryBox" style="display:none;">
+      <b>Executive Summary</b>
+      <div id="summaryText" style="margin-top:8px;"></div>
+    </div>
+    <div class="risk-list" id="riskRows"></div>
+    <button class="export-btn" id="exportBtn">Download PDF Report</button>
+    <ul class="audit-features">
+      <li>➤ Upload PDF contract → <b>Instant risk analysis</b></li>
+      <li>➤ Extract &amp; Flag: <span style="color:#fff;">Payment terms, expiration dates, liability clauses, hidden fees</span></li>
+      <li>➤ Color-coded risks: <span style="color:#d72e2e;">RED</span> (high), <span style="color:#ff9100;">ORANGE</span> (medium), <span style="color:#33b25e;">GREEN</span> (low)</li>
+      <li>➤ Executive summary: <span style="color:#ffc;">'3 CRITICAL RISKS – Pages 2,5,8'</span></li>
+      <li>➤ Professional PDF report export</li>
+      <li>➤ Mobile, Laptop, and any device <b>responsive perfection</b></li>
+    </ul>
+  </div>
+  <div class="footer">Built by Ekwe'Udo'M AI Systems</div>
+  <script>
+    // --- Elite App State ---
+    let state = {
+      risks: [],
+      summary: ""
+    };
+
+    const pdfInput = document.getElementById('pdfInput');
+    const uploadStatus = document.getElementById('uploadStatus');
+    const summaryBox = document.getElementById('summaryBox');
+    const summaryText = document.getElementById('summaryText');
+    const riskRows = document.getElementById('riskRows');
+    const exportBtn = document.getElementById('exportBtn');
+
+    pdfInput.onchange = async function(e) {
+      const file = pdfInput.files[0];
+      if (!file || file.type !== "application/pdf") {
+        uploadStatus.innerText = "Please select a valid PDF contract.";
+        return;
+      }
+      uploadStatus.innerText = "Analyzing contract with Elite AI ...";
+      summaryBox.style.display = "none";
+      riskRows.innerHTML = "";
+      exportBtn.style.display = "none";
+      // Simulate AI (replace with backend API call in production)
+      setTimeout(()=> {
+        // Demo/Mock: Extracted fake results
+        const sampleRisks = [
+          {tag:"PAYMENT", label:"Payment term unclear", risk:"HIGH", page:2},
+          {tag:"EXPIRY", label:"Contract expires too soon", risk:"MEDIUM", page:5},
+          {tag:"LIABILITY", label:"Liability clause not found", risk:"HIGH", page:8},
+          {tag:"FEE", label:"Possible hidden fees", risk:"LOW", page:12}
+        ];
+        state.risks = sampleRisks;
+        state.summary = "3 CRITICAL RISKS – Pages 2, 5, 8";
+        summaryText.innerText = state.summary;
+        summaryBox.style.display = "block";
+        riskRows.innerHTML = state.risks.map(risk =>
+          `<div class="risk-row" style="border-left-color: ${risk.risk==='HIGH' ? '#d72e2e' : risk.risk==='MEDIUM' ? '#ff9100' : '#33b25e'};">
+            <span class="color-bar risk-${risk.risk}"></span>
+            <span class="tag">${risk.tag}</span>
+            <span>${risk.label} <small style="color: #aaa; font-size:.95em;">(p.${risk.page})</small></span>
+          </div>`
+        ).join('');
+        exportBtn.style.display = 'inline-block';
+        uploadStatus.innerText = "Analysis complete!";
+      }, 1600);
+    };
+
+    // Export to PDF (on demand, loads jsPDF + html2canvas dynamically)
+    exportBtn.onclick = function() {
+      if (!state.risks.length) return;
+      if (!window.jsPDF) {
+        const s1 = document.createElement("script");
+        s1.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+        const s2 = document.createElement("script");
+        s2.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+        s2.onload = runExport;
+        document.body.appendChild(s1);
+        document.body.appendChild(s2);
+      } else {
+        runExport();
+      }
+      function runExport() {
+        const { jsPDF } = window.jspdf || window.jspdf?.jsPDF ? window.jspdf : window;
+        // Compose basic summary for PDF
+        const lines = [
+          "US Real Estate Contract Audit – Executive Summary",
+          "",
+          state.summary,
+          "",
+          ...state.risks.map((risk, i)=>
+             `- [${risk.tag}] ${risk.label} (Page ${risk.page}) [${risk.risk.toUpperCase()} RISK]`
+          ),
+          "",
+          "Generated by Real Estate Auditor – Elite AI Systems"
+        ];
+        const doc = new jsPDF({ unit: "pt", format: "letter" });
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(20, 60, 42);
+        doc.setFontSize(17);
+        doc.text(lines[0], 44, 60);
+        doc.setFont("helvetica", "normal").setFontSize(11).setTextColor(20, 60, 42);
+        let y = 100;
+        for (let i=2;i<lines.length;i++) {
+          doc.text(lines[i], 44, y);
+          y += 22;
+        }
+        doc.save("Contract-Risk-Audit.pdf");
+      }
+    }
+
+    // Touch/keyboard: label focus UX for file input
+    document.querySelector('.upload-label').addEventListener('keydown', function(e) {
+      if (e.key === "Enter" || e.key === " ") {
+        pdfInput.click();
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
